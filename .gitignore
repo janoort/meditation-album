@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.taskstate.json
+generated/
+*.wav
+*.mp3
+*.flac
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.swp
+*.swo
+coverage/
+build/
