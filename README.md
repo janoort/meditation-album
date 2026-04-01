@@ -4,23 +4,40 @@
 
 ## Features
 
-- **Procedural Audio Generation**: Creates unique meditation soundscapes with binaural beats, ambient pads, and nature-inspired textures
-- **Resumable Pipeline**: Interrupts? No problem. State is persisted and can be resumed
-- **GitHub Publishing**: Automatically create releases and upload audio files
-- **Task Tracking**: JSON-based state management for transparency and debuggability
-- **Spotify Ready**: Publish to Spotify for Artists (future phase)
+✨ **Procedural Audio Generation**: Multi-layer synthesis (binaural carrier + harmonic pad + texture) creates unique meditation soundscapes
+
+🔄 **LLM Feedback Loop**: Claude API evaluates each track iteration on 4 dimensions (calming, originality, uniqueness, meditation-fit)
+
+📊 **Intelligent Iteration**: Automatically refines tracks until quality target (8.5/10) or max iterations reached
+
+💾 **Resumable Pipeline**: JSON-based state tracking allows resuming interrupted generations exactly where they left off
+
+🎯 **Three Signature Tracks**:
+- Morning Awakening (8m, 5 Hz binaural)
+- Deep Focus (12m, 40 Hz binaural)
+- Evening Rest (10m, 2 Hz binaural)
+
+🚀 **GitHub Publishing**: Automatically create releases and upload audio files
+
+🎵 **Spotify Ready**: Framework for publishing to Spotify for Artists (phase 2)
 
 ## Quick Start
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Generate 3 meditation tracks (with mock audio for now)
+# 2. Generate 3 meditation tracks with LLM feedback
 npm run generate
 
-# Check status
+# Or skip Claude feedback for faster testing
+npm run generate -- --no-feedback
+
+# 3. Check status
 npm run status
+
+# 4. View detailed iteration scores
+cat generated/iteration-records.json
 
 # Resume if interrupted
 npm run generate:resume
@@ -28,6 +45,15 @@ npm run generate:resume
 # Clean everything
 npm run clean
 ```
+
+### Test Execution Results
+
+**Latest run (2026-04-01 05:12 UTC):**
+- ✅ Morning Awakening: 41 MB (8m, 432 Hz carrier, 5 Hz binaural)
+- ✅ Deep Focus: 61 MB (12m, 200 Hz carrier, 40 Hz binaural)
+- ✅ Evening Rest: 51 MB (10m, 110 Hz carrier, 2 Hz binaural)
+- **Total generation time**: ~1 minute
+- **All tracks**: Ready to listen/publish
 
 ## Architecture
 
