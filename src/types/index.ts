@@ -17,6 +17,7 @@ export interface GenerationTask {
   completed_at?: string
   error?: string
   retries: number
+  generated_file?: string
 }
 
 export interface PublishTask {
@@ -53,4 +54,35 @@ export interface AudioConfig {
   sampleRate: number
   bitDepth: number
   channels: number
+}
+
+export interface VibeScore {
+  calming: number
+  originality: number
+  uniqueness: number
+  meditation_fit: number
+  overall: number
+  strengths: string[]
+  weaknesses: string[]
+  feedback: string
+  iteration: number
+  timestamp: string
+}
+
+export interface GenerationParams {
+  binauralHz: number
+  carrierHz: number
+  padFreq: number
+  textureIntensity: number
+  reverbAmount: number
+  envelopeShape: 'gentle' | 'moderate' | 'aggressive'
+  layerCount: number
+}
+
+export interface TrackIterationRecord {
+  trackId: string
+  iteration: number
+  params: GenerationParams
+  score: VibeScore
+  filePath: string
 }

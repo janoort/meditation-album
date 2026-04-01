@@ -105,7 +105,7 @@ export class AudioGenerator {
     // data sub-chunk
     buffer.write('data', (offset += 2))
     buffer.writeUInt32LE(wavData.length, (offset += 4))
-    wavData.copy(buffer, offset)
+    Buffer.from(wavData).copy(buffer, offset)
 
     return buffer
   }
